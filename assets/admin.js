@@ -13,24 +13,24 @@
 	'use strict';
 
 	/** @type {WpAdminNoticesL10n} */
-	var config = window.wpAdminNotices || {
+	const config = window.wpAdminNotices || {
 		show: 'Показать системные сообщения (%d)',
 		hide: 'Скрыть системные сообщения',
 	};
 
 	/** @type {string} Селектор классов системных уведомлений. */
-	var NOTICE_MATCH =
+	const NOTICE_MATCH =
 		'.notice, .update-nag, .woocommerce-message, .woocommerce-error, .woocommerce-info';
 
 	/** @type {string} Контейнеры, notice внутри которых не учитываются. */
-	var EXCLUDE_ANCESTOR =
+	const EXCLUDE_ANCESTOR =
 		'.wp-list-table, #the-list, .plugin-card, table.widefat, .metabox-holder';
 
 	/** @type {string} Класс на body для показа скрытых notice (см. admin.css). */
-	var SHOW_CLASS = 'admin-notice-show';
+	const SHOW_CLASS = 'admin-notice-show';
 
 	/** @type {HTMLButtonElement|null} */
-	var button = document.getElementById('wp-admin-notices-toggle');
+	const button = document.getElementById('wp-admin-notices-toggle');
 	if (!button) {
 		return;
 	}
@@ -66,8 +66,8 @@
 	 * @returns {Element[]} Уникальный список узлов notice.
 	 */
 	function collectSystemNotices() {
-		var list = [];
-		var content = document.getElementById('wpbody-content');
+		const list = [];
+		const content = document.getElementById('wpbody-content');
 		if (!content) {
 			return list;
 		}
@@ -80,7 +80,7 @@
 			if (!shouldCount(node)) {
 				return;
 			}
-			for (var i = 0; i < list.length; i++) {
+			for (let i = 0; i < list.length; i++) {
 				if (list[i] === node) {
 					return;
 				}
@@ -88,13 +88,13 @@
 			list.push(node);
 		}
 
-		var child = content.firstElementChild;
+		let child = content.firstElementChild;
 		while (child) {
 			add(child);
 			child = child.nextElementSibling;
 		}
 
-		var wrap = content.querySelector('.wrap');
+		const wrap = content.querySelector('.wrap');
 		if (!wrap) {
 			return list;
 		}
@@ -105,9 +105,9 @@
 			child = child.nextElementSibling;
 		}
 
-		var hr = wrap.querySelector('hr.wp-header-end');
+		const hr = wrap.querySelector('hr.wp-header-end');
 		if (hr) {
-			var sibling = hr.nextElementSibling;
+			let sibling = hr.nextElementSibling;
 			while (sibling && isNotice(sibling)) {
 				add(sibling);
 				sibling = sibling.nextElementSibling;
@@ -130,7 +130,7 @@
 	 * @returns {void}
 	 */
 	function updateButton() {
-		var count = collectSystemNotices().length;
+		const count = collectSystemNotices().length;
 		button.setAttribute('aria-expanded', isExpanded() ? 'true' : 'false');
 		button.textContent = isExpanded()
 			? config.hide
@@ -143,7 +143,7 @@
 	 * @returns {void}
 	 */
 	function placeAfterHeading() {
-		var heading = document.querySelector('.wrap > h1.wp-heading-inline');
+		const heading = document.querySelector('.wrap > h1.wp-heading-inline');
 		if (!heading) {
 			return;
 		}
@@ -159,7 +159,7 @@
 		placeAfterHeading();
 		button.classList.remove('is-pending');
 
-		var count = collectSystemNotices().length;
+		const count = collectSystemNotices().length;
 		if (!count) {
 			button.hidden = true;
 			return;
