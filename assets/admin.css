@@ -1,0 +1,62 @@
+/* Системные notice: только у шапки, не внутри таблиц и списков. */
+body.wp-admin:not(.admin-notice-show) #wpbody-content > .notice,
+body.wp-admin:not(.admin-notice-show) #wpbody-content > .update-nag,
+body.wp-admin:not(.admin-notice-show) #wpbody-content > .woocommerce-message,
+body.wp-admin:not(.admin-notice-show) #wpbody-content > .woocommerce-error,
+body.wp-admin:not(.admin-notice-show) #wpbody-content > .woocommerce-info,
+body.wp-admin:not(.admin-notice-show) .wrap > .notice,
+body.wp-admin:not(.admin-notice-show) .wrap > .update-nag,
+body.wp-admin:not(.admin-notice-show) .wrap > .woocommerce-message,
+body.wp-admin:not(.admin-notice-show) .wrap > .woocommerce-error,
+body.wp-admin:not(.admin-notice-show) .wrap > .woocommerce-info,
+body.wp-admin:not(.admin-notice-show) .wrap > hr.wp-header-end ~ .notice,
+body.wp-admin:not(.admin-notice-show) .wrap > hr.wp-header-end ~ .update-nag,
+body.wp-admin:not(.admin-notice-show) .wrap > hr.wp-header-end ~ .woocommerce-message,
+body.wp-admin:not(.admin-notice-show) .wrap > hr.wp-header-end ~ .woocommerce-error,
+body.wp-admin:not(.admin-notice-show) .wrap > hr.wp-header-end ~ .woocommerce-info {
+	display: none !important;
+}
+
+body.wp-admin.admin-notice-show #wpbody-content > .notice,
+body.wp-admin.admin-notice-show #wpbody-content > .update-nag,
+body.wp-admin.admin-notice-show #wpbody-content > .woocommerce-message,
+body.wp-admin.admin-notice-show #wpbody-content > .woocommerce-error,
+body.wp-admin.admin-notice-show #wpbody-content > .woocommerce-info,
+body.wp-admin.admin-notice-show .wrap > .notice,
+body.wp-admin.admin-notice-show .wrap > .update-nag,
+body.wp-admin.admin-notice-show .wrap > .woocommerce-message,
+body.wp-admin.admin-notice-show .wrap > .woocommerce-error,
+body.wp-admin.admin-notice-show .wrap > .woocommerce-info,
+body.wp-admin.admin-notice-show .wrap > hr.wp-header-end ~ .notice,
+body.wp-admin.admin-notice-show .wrap > hr.wp-header-end ~ .update-nag,
+body.wp-admin.admin-notice-show .wrap > hr.wp-header-end ~ .woocommerce-message,
+body.wp-admin.admin-notice-show .wrap > hr.wp-header-end ~ .woocommerce-error,
+body.wp-admin.admin-notice-show .wrap > hr.wp-header-end ~ .woocommerce-info {
+	display: block !important;
+}
+
+.wp-admin-notices-toggle[hidden],
+.wp-admin-notices-toggle.is-pending {
+	display: none !important;
+}
+
+.wp-admin-notices-toggle {
+	display: block;
+	margin: 0 0 12px 0;
+	padding: 4px 12px;
+	background: transparent;
+	border: 1px solid var(--wp-admin-theme-color);
+	border-radius: 2px;
+	color: var(--wp-admin-theme-color);
+	font-size: 13px;
+	line-height: 1.4;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.wp-admin-notices-toggle:hover,
+.wp-admin-notices-toggle:focus {
+	background: #f6f7f7;
+	color: var(--wp-admin-theme-color);
+}
