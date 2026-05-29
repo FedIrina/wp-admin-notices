@@ -3,7 +3,11 @@
  * Plugin Name: WP Admin Notices
  * Description: Скрывает системные уведомления в админке; показ по кнопке. Для тех, кому надоело, что контент страницы после загрузки сдвигается вниз из-за системных уведомлений.
  * Version:     1.0.0
+ * Plugin URI: https://github.com/FedIrina/wp-admin-notices
  * Author:      Ирина Федорова
+ * Author URI: https://github.com/FedIrina
+ * License:     GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: wp-admin-notices
  *
  * @package WP_Admin_Notices
